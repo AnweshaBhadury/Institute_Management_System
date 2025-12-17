@@ -1,0 +1,610 @@
+.home {
+  width: 100%;
+  overflow-x: hidden;
+  font-family: "Inter", "Segoe UI", sans-serif;
+}
+
+/* ================= HERO ================= */
+.hero {
+  height: calc(85vh - 64px);
+  width: 100vw;
+  background-size: cover;
+  background-position: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+.hero-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(135deg, rgba(10, 61, 98, 0.9) 0%, rgba(26, 82, 118, 0.85) 100%);
+  z-index: 1;
+}
+
+.hero-content {
+  text-align: center;
+  color: white;
+  max-width: 820px;
+  padding: 20px;
+  position: relative;
+  z-index: 2;
+  animation: fadeInUp 1s ease-out;
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.hero-badge {
+  display: inline-block;
+  background: rgba(251, 197, 49, 0.15);
+  border: 2px solid #fbc531;
+  color: #fbc531;
+  padding: 8px 20px;
+  border-radius: 50px;
+  font-size: 14px;
+  font-weight: 600;
+  margin-top: 40px;
+  letter-spacing: 1px;
+}
+
+.hero-content h1 {
+  font-size: 48px;
+  margin-bottom: 15px;
+  line-height: 1.3;
+  font-weight: 700;
+  text-shadow: 0 2px 20px rgba(0, 0, 0, 0.4);
+}
+
+.hero-content p {
+  font-size: 20px;
+  margin-bottom: 35px;
+  opacity: 0.95;
+  font-weight: 300;
+}
+
+.hero-buttons {
+  display: flex;
+  gap: 20px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.primary-btn {
+  background-color: #fbc531;
+  border: none;
+  padding: 14px 32px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  border-radius: 8px;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 15px rgba(251, 197, 49, 0.3);
+  color: #0a3d62;
+}
+
+.primary-btn:hover {
+  background-color: #e1b12c;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(251, 197, 49, 0.4);
+}
+
+.secondary-btn {
+  background: transparent;
+  border: 2px solid white;
+  color: white;
+  padding: 14px 32px;
+  font-size: 16px;
+  cursor: pointer;
+  border-radius: 8px;
+  transition: all 0.3s ease;
+ }
+
+.secondary-btn:hover {
+  background: rgba(255, 255, 255, 0.1);
+  transform: translateY(-2px);
+}
+
+/* ================= STATS ================= */
+/* Add this to your existing Home.css file - STATS SECTION ONLY */
+
+/* Stats Section Structure */
+.stats-section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 60px;
+  padding: 80px 20px;
+  background: linear-gradient(to bottom, #f8f9fa, #ffffff);
+  position: relative;
+  overflow: hidden;
+}
+
+.stats-section::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  right: -10%;
+  width: 600px;
+  height: 600px;
+  background: radial-gradient(circle, rgba(10, 61, 98, 0.03) 0%, transparent 70%);
+  border-radius: 50%;
+}
+
+.stats-header {
+  text-align: center;
+  max-width: 700px;
+  position: relative;
+  z-index: 1;
+}
+
+.stats-header h2 {
+  font-size: 48px;
+  font-weight: 700;
+  color: #0a3d62;
+  margin-bottom: 16px;
+  letter-spacing: -0.5px;
+}
+
+.stats-header p {
+  font-size: 18px;
+  color: #666;
+  line-height: 1.6;
+}
+
+/* Stats Grid - Override existing .stats styles */
+.stats-section .stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 0;
+  width: 100%;
+  max-width: 1200px;
+  position: relative;
+  z-index: 1;
+  padding: 0;
+  background: transparent;
+}
+
+/* Stat Cards - Override existing .stat-card styles */
+.stats-section .stat-card {
+  background: transparent;
+  padding: 50px 30px;
+  text-align: center;
+  border-right: 1px solid rgba(0, 0, 0, 0.08);
+  border-radius: 0;
+  box-shadow: none;
+  border-top: none;
+  border-bottom: none;
+  border-left: none;
+  opacity: 0;
+  transform: translateY(30px);
+  transition: all 0.8s ease-out;
+}
+
+.stats-section .stat-card:last-child {
+  border-right: none;
+}
+
+.stats-section .stat-card:hover {
+  transform: translateY(-5px) scale(1.02);
+  background: rgba(10, 61, 98, 0.02);
+  box-shadow: none;
+}
+
+.stats-section .stat-icon {
+  display: none;
+}
+
+.stats-section .stat-card h3 {
+  color: #0a3d62;
+  font-size: 56px;
+  margin-bottom: 12px;
+  font-weight: 700;
+  letter-spacing: -1px;
+}
+
+.stats-section .stat-card p {
+  color: #666;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.5;
+  max-width: 200px;
+  margin: 0 auto;
+}
+
+/* Responsive for Stats Section Only */
+@media (max-width: 768px) {
+  .stats-section {
+    padding: 60px 20px;
+    gap: 40px;
+  }
+  
+  .stats-header h2 {
+    font-size: 36px;
+  }
+  
+  .stats-header p {
+    font-size: 16px;
+  }
+  
+  .stats-section .stats {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 40px 0;
+  }
+  
+  .stats-section .stat-card {
+    border-right: none;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+    padding: 30px 20px;
+  }
+  
+  .stats-section .stat-card:nth-child(odd) {
+    border-right: 1px solid rgba(0, 0, 0, 0.08);
+  }
+  
+  .stats-section .stat-card:nth-last-child(-n+2) {
+    border-bottom: none;
+  }
+  
+  .stats-section .stat-card h3 {
+    font-size: 42px;
+  }
+  
+  .stats-section .stat-card p {
+    font-size: 14px;
+  }
+}
+
+@media (max-width: 480px) {
+  .stats-section .stats {
+    grid-template-columns: 1fr;
+  }
+  
+  .stats-section .stat-card:nth-child(odd) {
+    border-right: none;
+  }
+  
+  .stats-section .stat-card:not(:last-child) {
+    border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+  }
+}
+
+
+/* ================= SECTION HEADERS ================= */
+.section-header {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 50px;
+  gap: 20px;
+}
+
+.section-line {
+  height: 2px;
+  width: 60px;
+  background: linear-gradient(90deg, transparent, #fbc531, transparent);
+}
+
+.section-header h2 {
+  color: #0a3d62;
+  font-size: 32px;
+  font-weight: 700;
+  margin: 0;
+  position: relative;
+}
+
+/* ================= ABOUT ================= */
+.info {
+  padding: 80px 6vw;
+  background: linear-gradient(135deg, #0a3d62 0%, #1a5276 100%);
+  position: relative;
+  overflow: hidden;
+}
+
+.info::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  right: -10%;
+  width: 500px;
+  height: 500px;
+  background: radial-gradient(circle, rgba(251, 197, 49, 0.15) 0%, transparent 70%);
+  border-radius: 50%;
+}
+
+.info .section-header h2 {
+  color: white;
+}
+
+.info .section-line {
+  background: linear-gradient(90deg, transparent, rgba(251, 197, 49, 0.8), transparent);
+}
+
+.info p {
+  font-size: 17px;
+  line-height: 1.9;
+  max-width: 900px;
+  margin: 0 auto;
+  color: rgba(255, 255, 255, 0.95);
+  text-align: center;
+  position: relative;
+  z-index: 1;
+}
+
+/* ================= ROLES ================= */
+.roles {
+  padding: 80px 6vw;
+  background: linear-gradient(to bottom, #f8f9fa, #ffffff);
+  position: relative;
+}
+
+.roles::before {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 200px;
+  background: linear-gradient(to top, rgba(251, 197, 49, 0.05), transparent);
+  pointer-events: none;
+}
+
+.role-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 35px;
+  position: relative;
+  z-index: 1;
+}
+
+.role-card {
+  background: white;
+  padding: 40px 30px;
+  border-radius: 16px;
+  box-shadow: 0 6px 25px rgba(0, 0, 0, 0.08);
+  transition: all 0.4s ease;
+  border: 2px solid transparent;
+  position: relative;
+  overflow: hidden;
+}
+
+.role-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, #0a3d62, #fbc531);
+  transform: scaleX(0);
+  transition: transform 0.4s ease;
+}
+
+.role-card::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  background: radial-gradient(circle, rgba(251, 197, 49, 0.1), transparent);
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  transition: width 0.6s ease, height 0.6s ease;
+}
+
+.role-card:hover::before {
+  transform: scaleX(1);
+}
+
+.role-card:hover::after {
+  width: 400px;
+  height: 400px;
+}
+
+.role-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.15);
+  border-color: rgba(251, 197, 49, 0.3);
+  background: linear-gradient(135deg, #ffffff 0%, #fffef8 100%);
+}
+
+.role-icon {
+  font-size: 52px;
+  margin-bottom: 20px;
+  display: inline-block;
+  transition: transform 0.3s ease;
+  position: relative;
+  z-index: 1;
+}
+
+.role-card:hover .role-icon {
+  transform: scale(1.1) rotate(5deg);
+}
+
+.role-card h3 {
+  color: #0a3d62;
+  margin-bottom: 15px;
+  font-size: 22px;
+  font-weight: 600;
+  position: relative;
+  z-index: 1;
+}
+
+.role-card p {
+  font-size: 15px;
+  line-height: 1.8;
+  color: #555;
+  position: relative;
+  z-index: 1;
+}
+
+/* ================= DEPARTMENTS ================= */
+.departments {
+  padding: 80px 6vw;
+  background: linear-gradient(to bottom, #ffffff, #f0f4f8);
+  position: relative;
+}
+
+.departments::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(251, 197, 49, 0.3), transparent);
+}
+
+.dept-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 30px;
+}
+
+.dept-card {
+  background: linear-gradient(135deg, #0a3d62 0%, #1a5276 100%);
+  padding: 40px 30px;
+  text-align: center;
+  border-radius: 16px;
+  box-shadow: 0 8px 25px rgba(10, 61, 98, 0.2);
+  transition: all 0.4s ease;
+  position: relative;
+  overflow: hidden;
+  color: white;
+  border: 2px solid rgba(251, 197, 49, 0.2);
+}
+
+.dept-card::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  right: -50%;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(circle, rgba(251, 197, 49, 0.15) 0%, transparent 70%);
+  transition: transform 0.6s ease;
+}
+
+.dept-card::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, transparent, #fbc531, transparent);
+  transform: scaleX(0);
+  transition: transform 0.4s ease;
+}
+
+.dept-card:hover::before {
+  transform: translate(-25%, -25%);
+}
+
+.dept-card:hover::after {
+  transform: scaleX(1);
+}
+
+.dept-card:hover {
+  transform: translateY(-8px) scale(1.02);
+  box-shadow: 0 15px 40px rgba(10, 61, 98, 0.35);
+  border-color: rgba(251, 197, 49, 0.5);
+  background: linear-gradient(135deg, #0d4a73 0%, #1e5f8a 100%);
+}
+
+.dept-icon {
+  font-size: 48px;
+  margin-bottom: 20px;
+  filter: brightness(1.2);
+  transition: transform 0.3s ease;
+  position: relative;
+  z-index: 1;
+  text-shadow: 0 2px 10px rgba(251, 197, 49, 0.3);
+}
+
+.dept-card:hover .dept-icon {
+  transform: scale(1.2);
+  filter: brightness(1.4) drop-shadow(0 0 20px rgba(251, 197, 49, 0.6));
+}
+
+.dept-card h4 {
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.5;
+  position: relative;
+  z-index: 1;
+  text-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+}
+
+/* ================= RESPONSIVE ================= */
+@media (max-width: 768px) {
+  .hero-content h1 {
+    font-size: 36px;
+  }
+  
+  .hero-content p {
+    font-size: 18px;
+  }
+
+  .section-header h2 {
+    font-size: 26px;
+  }
+
+  .section-line {
+    width: 40px;
+  }
+
+  .stats {
+    gap: 25px;
+    padding: 50px 5vw;
+  }
+
+  .stat-card h3 {
+    font-size: 28px;
+  }
+
+  .info, .roles, .departments {
+    padding: 60px 5vw;
+  }
+
+  .role-grid, .dept-grid {
+    gap: 25px;
+  }
+}
+
+@media (max-width: 480px) {
+  .hero-content h1 {
+    font-size: 28px;
+  }
+
+  .hero-badge {
+    font-size: 12px;
+    padding: 6px 16px;
+  }
+
+  .primary-btn, .secondary-btn {
+    padding: 12px 24px;
+    font-size: 15px;
+  }
+
+  .stats {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .role-grid, .dept-grid {
+    grid-template-columns: 1fr;
+  }
+}
